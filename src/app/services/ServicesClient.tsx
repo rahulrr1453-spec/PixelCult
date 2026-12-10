@@ -19,8 +19,11 @@ import {
   Certificate,
   Student,
   ArrowUpRight,
+  ArrowRight,
   Database,
-  Briefcase
+  Briefcase,
+  Brain,
+  Wrench,
 } from "@phosphor-icons/react";
 
 const COURSES = [
@@ -91,7 +94,7 @@ export function ServicesClient() {
 
       <main className="relative z-10 w-full">
         {/* ── Page Hero ── */}
-        <section className="relative flex min-h-[50vh] flex-col items-start justify-end px-4 sm:px-6 md:px-12 pb-16 pt-32 sm:pt-36 md:pb-20 md:pt-44 overflow-hidden">
+        <section className="relative flex flex-col items-start justify-end px-4 sm:px-6 md:px-12 pb-12 pt-24 sm:pt-28 md:pb-16 md:pt-36 overflow-hidden">
           {/* Scanline grid texture */}
           <div
             className="pointer-events-none absolute inset-0"
@@ -108,49 +111,79 @@ export function ServicesClient() {
             style={{ background: "rgba(16,185,129,0.06)" }}
           />
 
-          {/* HUD corner brackets */}
-          <div className="pointer-events-none absolute left-4 sm:left-6 top-24 sm:top-28 text-accent/30 md:left-12 md:top-36">
-            <svg width="20" height="20" className="sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none">
-              <path d="M0 14V0H14" stroke="currentColor" strokeWidth="1.2" />
-            </svg>
-          </div>
-          <div className="pointer-events-none absolute right-4 sm:right-6 top-24 sm:top-28 text-accent/30 md:right-12 md:top-36">
-            <svg width="20" height="20" className="sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none">
-              <path d="M24 14V0H10" stroke="currentColor" strokeWidth="1.2" />
-            </svg>
-          </div>
-
           <div className="relative z-10 mx-auto w-full max-w-[1400px]">
+            {/* Breadcrumb */}
+            <nav aria-label="Breadcrumb" className="mb-4 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400">
+              <Link href="/" className="hover:text-accent transition-colors">
+                Home
+              </Link>
+              <span className="mx-2 text-zinc-600">/</span>
+              <span className="text-accent">Our Services</span>
+            </nav>
+
             {/* Eyebrow badge */}
-            <div className="mb-6 flex items-center gap-3">
-              <EyebrowBadge>PixelCult OS — Services & Programs</EyebrowBadge>
+            <div className="mb-5 flex items-center gap-3">
+              <EyebrowBadge>PixelCult OS — Services &amp; Programs</EyebrowBadge>
             </div>
 
-            {/* Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.07 }}
-              className="font-sans text-[clamp(2.5rem,10vw,6.5rem)] font-black leading-[0.87] tracking-tighter text-foreground"
-            >
-              Our{" "}
-              <span
-                className="text-accent"
-                style={{ textShadow: "0 0 60px rgba(16,185,129,0.25)" }}
-              >
-                Services.
-              </span>
-            </motion.h1>
+            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+              <div>
+                {/* Headline */}
+                <motion.h1
+                  initial={{ opacity: 0, y: 22 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.65, delay: 0.07 }}
+                  className="font-sans text-[clamp(2.5rem,9vw,5.75rem)] font-black leading-[0.87] tracking-tighter text-foreground"
+                >
+                  Our{" "}
+                  <span
+                    className="text-accent"
+                    style={{ textShadow: "0 0 60px rgba(16,185,129,0.25)" }}
+                  >
+                    Services.
+                  </span>
+                </motion.h1>
 
-            {/* Subline */}
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.14 }}
-              className="mt-5 max-w-[48ch] text-sm leading-relaxed text-zinc-400 md:text-base"
-            >
-              Deploying cutting-edge software architecture, providing specialized technical training, and mentoring next-generation engineers with verifiable certifications.
-            </motion.p>
+                {/* Subline */}
+                <motion.p
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.14 }}
+                  className="mt-4 max-w-[52ch] text-sm leading-relaxed text-zinc-400 md:text-base"
+                >
+                  Deploying cutting-edge software architecture, providing specialized technical training, and mentoring next-generation engineers with verifiable certifications.
+                </motion.p>
+              </div>
+
+              {/* Quick section jump pills */}
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href="#engineering-capabilities"
+                  className="rounded-full border border-white/10 bg-white/5 px-3.5 py-2 font-mono text-[10px] uppercase tracking-wider text-zinc-300 transition-all hover:border-accent/40 hover:bg-accent/10 hover:text-accent"
+                >
+                  01. Web, Mobile &amp; AI
+                </a>
+                <a
+                  href="#training-certification"
+                  className="rounded-full border border-white/10 bg-white/5 px-3.5 py-2 font-mono text-[10px] uppercase tracking-wider text-zinc-300 transition-all hover:border-accent/40 hover:bg-accent/10 hover:text-accent"
+                >
+                  02. NextSkills Courses
+                </a>
+                <a
+                  href="#college-internships"
+                  className="rounded-full border border-white/10 bg-white/5 px-3.5 py-2 font-mono text-[10px] uppercase tracking-wider text-zinc-300 transition-all hover:border-accent/40 hover:bg-accent/10 hover:text-accent"
+                >
+                  03. Internships
+                </a>
+                <Link
+                  href="/work"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3.5 py-2 font-mono text-[10px] uppercase tracking-wider text-accent transition-all hover:bg-accent hover:text-black"
+                >
+                  See Our Work
+                  <ArrowRight size={12} weight="bold" />
+                </Link>
+              </div>
+            </div>
           </div>
 
           {/* Bottom scan line */}
@@ -166,8 +199,8 @@ export function ServicesClient() {
           />
         </section>
 
-        {/* ── SECTION 1: WEB & MOBILE DEVELOPMENT ── */}
-        <section id="engineering-capabilities" className="relative z-10 py-16 sm:py-24 px-4 sm:px-6 md:px-12 border-b border-white/5 overflow-hidden w-full">
+        {/* ── SECTION 1: WEB, MOBILE & AI DEVELOPMENT ── */}
+        <section id="engineering-capabilities" className="relative z-10 scroll-mt-24 py-16 sm:py-24 px-4 sm:px-6 md:px-12 border-b border-white/5 overflow-hidden w-full">
           <div className="mx-auto max-w-[1400px]">
             <div className="mb-12 sm:mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
               <div>
@@ -245,12 +278,42 @@ export function ServicesClient() {
                   </p>
                 </div>
               </TiltCard>
+
+              {/* AI Integrations & ML */}
+              <TiltCard className="p-8 md:p-10">
+                <div className="pointer-events-none" style={{ transform: "translateZ(30px)" }}>
+                  <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-white/5 border border-white/10 text-accent">
+                    <Brain size={32} weight="duotone" />
+                  </div>
+                  
+                  <div className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-accent/80">Option 05 // Intelligence</div>
+                  <h3 className="mb-4 text-2xl font-bold text-foreground">AI Integrations &amp; Offline LLMs</h3>
+                  <p className="text-sm leading-relaxed text-zinc-400 md:text-base">
+                    Intelligent software architectures specializing in private offline LLM deployments, custom AI memory workflows, automated evaluation engines, and Python-driven data pipelines.
+                  </p>
+                </div>
+              </TiltCard>
+
+              {/* Maintenance & Cloud Hosting */}
+              <TiltCard className="p-8 md:p-10">
+                <div className="pointer-events-none" style={{ transform: "translateZ(30px)" }}>
+                  <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-white/5 border border-white/10 text-brand-accent">
+                    <Wrench size={32} weight="duotone" />
+                  </div>
+                  
+                  <div className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-brand-accent/80">Option 06 // Reliability</div>
+                  <h3 className="mb-4 text-2xl font-bold text-foreground">Maintenance, Linux &amp; Hosting</h3>
+                  <p className="text-sm leading-relaxed text-zinc-400 md:text-base">
+                    Long-term production uptime. We maintain existing codebases, administer CentOS and enterprise Linux servers, manage CI/CD pipelines, and monitor cloud deployments.
+                  </p>
+                </div>
+              </TiltCard>
             </div>
           </div>
         </section>
 
         {/* ── SECTION 2: TECHNICAL TRAINING & CERTIFICATION ── */}
-        <section id="training-certification" className="relative z-10 py-16 sm:py-24 px-4 sm:px-6 md:px-12 bg-slate-900/20 border-b border-white/5 overflow-hidden w-full">
+        <section id="training-certification" className="relative z-10 scroll-mt-24 py-16 sm:py-24 px-4 sm:px-6 md:px-12 bg-slate-900/20 border-b border-white/5 overflow-hidden w-full">
           <div className="mx-auto max-w-[1400px]">
             <div className="mb-12 sm:mb-16 text-center">
               <p className="font-mono text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] text-purple-400 mb-3">NextSkills Powered by PixelCult // Education</p>
@@ -324,7 +387,7 @@ export function ServicesClient() {
         </section>
 
         {/* ── SECTION 3: COLLEGE PROJECTS & INTERNSHIP ── */}
-        <section id="college-internships" className="relative z-10 py-16 sm:py-24 px-4 sm:px-6 md:px-12 border-b border-white/5 overflow-hidden w-full">
+        <section id="college-internships" className="relative z-10 scroll-mt-24 py-16 sm:py-24 px-4 sm:px-6 md:px-12 border-b border-white/5 overflow-hidden w-full">
           <div className="mx-auto max-w-[1400px]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               {/* College Projects Overview */}

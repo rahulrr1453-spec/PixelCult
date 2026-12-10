@@ -6,14 +6,12 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { motion, AnimatePresence } from "framer-motion";
 
-
 export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
-  // Build an href that works whether we're on home (anchor) or another page (/#section)
   const sectionHref = (section: string) =>
     isHome ? `#${section}` : `/#${section}`;
 
@@ -40,16 +38,16 @@ export function Navbar() {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    // On other pages: let the Link navigate normally to "/"
   };
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[300] w-full max-w-[100vw] transition-[background-color,backdrop-filter,border-color] duration-300 ${scrolled
-          ? "border-b border-white/10 bg-black/80 backdrop-blur-2xl"
-          : "border-b border-transparent bg-transparent"
-          }`}
+        className={`fixed inset-x-0 top-0 z-[300] w-full max-w-[100vw] transition-[background-color,backdrop-filter,border-color] duration-300 ${
+          scrolled
+            ? "border-b border-white/10 bg-black/80 backdrop-blur-2xl"
+            : "border-b border-transparent bg-transparent"
+        }`}
       >
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 sm:px-6 md:px-12 py-3.5 sm:py-4">
           {/* Logo — scrolls to top on home, navigates to / on other pages */}
@@ -57,6 +55,7 @@ export function Navbar() {
             href="/"
             onClick={handleLogoClick}
             className="group flex items-center gap-2.5 sm:gap-4 transition-transform hover:scale-[1.01] shrink-0"
+            aria-label="PixelCult Home"
           >
             <img
               src="/bglogo.png"
@@ -70,25 +69,22 @@ export function Navbar() {
             />
           </Link>
 
-          <div className="flex items-center gap-2.5 sm:gap-3 lg:gap-8 shrink-0">
-            <nav className="hidden items-center gap-8 lg:flex">
-              {["Engineering"].map((item) => (
-                <a
-                  key={item}
-                  href={sectionHref(item.toLowerCase())}
-                  className="font-sans text-[11px] font-black uppercase tracking-[0.2em] text-zinc-300 transition-all hover:text-accent hover:tracking-[0.25em]"
-                >
-                  {item}
-                </a>
-              ))}
+          <div className="flex items-center gap-2.5 sm:gap-3 lg:gap-6 shrink-0">
+            <nav aria-label="Main Navigation" className="hidden items-center gap-6 xl:gap-8 lg:flex">
               <Link
-                href="/services"
+                href="/"
                 className={`font-sans text-[11px] font-black uppercase tracking-[0.2em] transition-all hover:text-accent hover:tracking-[0.25em] ${
-                  pathname === "/services" ? "text-accent" : "text-zinc-300"
+                  pathname === "/" ? "text-accent" : "text-zinc-300"
                 }`}
               >
-                Our Services
+                Home
               </Link>
+              <a
+                href={sectionHref("engineering")}
+                className="font-sans text-[11px] font-black uppercase tracking-[0.2em] text-zinc-300 transition-all hover:text-accent hover:tracking-[0.25em]"
+              >
+                Engineering
+              </a>
               <Link
                 href="/work"
                 className={`font-sans text-[11px] font-black uppercase tracking-[0.2em] transition-all hover:text-accent hover:tracking-[0.25em] ${
@@ -97,10 +93,18 @@ export function Navbar() {
               >
                 Our Work
               </Link>
+              <Link
+                href="/services"
+                className={`font-sans text-[11px] font-black uppercase tracking-[0.2em] transition-all hover:text-accent hover:tracking-[0.25em] ${
+                  pathname === "/services" ? "text-accent" : "text-zinc-300"
+                }`}
+              >
+                Our Services
+              </Link>
             </nav>
 
             <a
-              href={sectionHref("contact")}
+              href="#contact"
               className="group hidden items-center gap-2 rounded-full border border-accent/20 bg-accent/5 px-4 sm:px-5 py-2 sm:py-2.5 font-sans text-[10px] font-black uppercase tracking-[0.2em] text-accent backdrop-blur-md transition-all duration-300 hover:bg-accent hover:text-black sm:inline-flex shrink-0"
             >
               Contact Us
@@ -112,6 +116,7 @@ export function Navbar() {
               onClick={() => setIsOpen(!isOpen)}
               className="relative z-[310] flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/10 text-foreground transition-all duration-200 hover:bg-white/15 active:scale-95 lg:hidden"
               aria-label="Toggle Menu"
+              aria-expanded={isOpen}
             >
               <AnimatePresence mode="wait">
                 {isOpen ? (
@@ -172,43 +177,44 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[290] flex flex-col bg-[#020617] lg:hidden"
+            className="fixed inset-0 z-[290] flex flex-col bg-[#020617] lg:hidden overflow-y-auto"
             style={{ isolation: "isolate" }}
           >
+            <nav aria-label="Mobile Navigation" className="flex flex-col items-center justify-center flex-grow gap-5 px-6 pt-24 pb-8">
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.04 }}
+              >
+                <Link
+                  href="/"
+                  onClick={() => setIsOpen(false)}
+                  className={`font-sans text-3xl font-black uppercase tracking-tighter ${
+                    pathname === "/" ? "text-accent" : "text-foreground"
+                  } active:text-accent`}
+                >
+                  Home<span className="text-accent">.</span>
+                </Link>
+              </motion.div>
 
-            <div className="flex flex-col items-center justify-center flex-grow gap-6 px-6 pt-20">
-              {["Engineering"].map((item, i) => (
-                <motion.a
-                  key={item}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  href={sectionHref(item.toLowerCase())}
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.08 }}
+              >
+                <a
+                  href={sectionHref("engineering")}
                   onClick={() => setIsOpen(false)}
                   className="font-sans text-3xl font-black uppercase tracking-tighter text-foreground active:text-accent"
                 >
-                  {item}<span className="text-accent">.</span>
-                </motion.a>
-              ))}
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-              >
-                <Link
-                  href="/services"
-                  onClick={() => setIsOpen(false)}
-                  className={`font-sans text-3xl font-black uppercase tracking-tighter ${
-                    pathname === "/services" ? "text-accent" : "text-foreground"
-                  } active:text-accent`}
-                >
-                  Our Services<span className="text-accent">.</span>
-                </Link>
+                  Engineering<span className="text-accent">.</span>
+                </a>
               </motion.div>
+
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.15 }}
+                transition={{ delay: 0.12 }}
               >
                 <Link
                   href="/work"
@@ -221,22 +227,38 @@ export function Navbar() {
                 </Link>
               </motion.div>
 
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.16 }}
+              >
+                <Link
+                  href="/services"
+                  onClick={() => setIsOpen(false)}
+                  className={`font-sans text-3xl font-black uppercase tracking-tighter ${
+                    pathname === "/services" ? "text-accent" : "text-foreground"
+                  } active:text-accent`}
+                >
+                  Our Services<span className="text-accent">.</span>
+                </Link>
+              </motion.div>
+
               <motion.a
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                href={sectionHref("contact")}
+                href="#contact"
                 onClick={() => setIsOpen(false)}
-                className="mt-6 flex items-center gap-3 rounded-full bg-accent px-8 py-3.5 font-sans text-xs font-black uppercase tracking-[0.2em] text-black"
+                className="mt-4 flex items-center gap-3 rounded-full bg-accent px-8 py-3.5 font-sans text-xs font-black uppercase tracking-[0.2em] text-black"
               >
                 Start a Project
                 <ArrowUpRight size={16} weight="bold" />
               </motion.a>
-            </div>
+            </nav>
 
-            <div className="p-12 border-t border-white/5 flex justify-between items-center">
+            <div className="p-8 sm:p-12 border-t border-white/5 flex justify-between items-center">
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">PixelCult &copy; 2026</p>
-              <div className="flex gap-4">
+              <div className="flex gap-3 items-center">
                 <div className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">Systems Nominal</span>
               </div>

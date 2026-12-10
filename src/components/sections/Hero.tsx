@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { EyebrowBadge } from "@/components/ui/EyebrowBadge";
 import { HudFrame } from "@/components/ui/HudFrame";
-import { ArrowRight, ChatCircleText } from "@phosphor-icons/react";
-import { motion } from "framer-motion";
-import { DIALOGUES, HERO_TEXT_FADE_END } from "@/lib/hero";
+import { ArrowRight } from "@phosphor-icons/react";
+import { DIALOGUES } from "@/lib/hero";
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -172,6 +172,27 @@ export function Hero() {
           <p className="max-w-[38ch] font-sans text-[11px] leading-relaxed text-zinc-400 md:text-base">
             We are a full-spectrum development collective. Architecting high-performance websites and intelligent AI integrations.
           </p>
+          <div className="mt-1 flex flex-wrap items-center gap-3">
+            <Link
+              href="/work"
+              className="group inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-black transition-all hover:shadow-[0_0_24px_rgba(16,185,129,0.4)]"
+            >
+              Our Work
+              <ArrowRight size={14} weight="bold" className="transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/50 px-5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-200 backdrop-blur-md transition-all hover:border-accent/50 hover:text-accent"
+            >
+              Our Services
+            </Link>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/5 px-5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-accent backdrop-blur-md transition-all hover:bg-accent/15"
+            >
+              Contact Us
+            </a>
+          </div>
         </div>
 
 

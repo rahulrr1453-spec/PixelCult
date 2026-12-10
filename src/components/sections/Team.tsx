@@ -29,7 +29,7 @@ const TRAITS = [
 
 export function Team() {
   return (
-    <section id="team" className="relative z-10 py-24 px-6 md:px-12 border-t border-white/5">
+    <section id="team" className="relative z-10 scroll-mt-24 py-24 px-6 md:px-12 border-t border-white/5">
       <div className="mx-auto max-w-[1400px]">
         <div className="mb-16 text-center">
           <h2 className="font-sans text-4xl font-black text-foreground md:text-5xl lg:text-6xl">

@@ -68,7 +68,7 @@ const CAPABILITIES = [
 
 export function UpcomingProject() {
   return (
-    <section id="campusiq" className="relative z-10 py-16 sm:py-24 px-4 sm:px-6 md:px-12 bg-slate-900/30 border-y border-white/5 overflow-hidden w-full">
+    <section id="campusiq" className="relative z-10 scroll-mt-24 py-16 sm:py-24 px-4 sm:px-6 md:px-12 bg-slate-900/30 border-y border-white/5 overflow-hidden w-full">
       <div className="mx-auto max-w-[1400px]">
 
         {/* Section Header */}

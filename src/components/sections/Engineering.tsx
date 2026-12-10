@@ -37,7 +37,7 @@ const CAPABILITIES = [
 
 export function Engineering() {
   return (
-    <section id="engineering" className="relative z-10 py-24 px-6 md:px-12">
+    <section id="engineering" className="relative z-10 scroll-mt-24 py-24 px-6 md:px-12">
       <div className="mx-auto max-w-[1400px]">
         <div className="mb-16">
           <h2 className="font-sans text-4xl font-black text-foreground md:text-5xl lg:text-6xl">

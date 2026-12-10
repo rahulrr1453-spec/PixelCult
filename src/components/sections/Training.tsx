@@ -87,7 +87,7 @@ export function Training() {
   return (
     <section
       id="nextskills"
-      className="relative z-10 py-16 sm:py-24 px-4 sm:px-6 md:px-12 bg-slate-900/40 border-y border-white/5 overflow-hidden w-full"
+      className="relative z-10 scroll-mt-24 py-16 sm:py-24 px-4 sm:px-6 md:px-12 bg-slate-900/40 border-y border-white/5 overflow-hidden w-full"
     >
       {/* Anchor for legacy #training links */}
       <span id="training" className="absolute -top-24" />

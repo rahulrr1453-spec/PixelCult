@@ -3,81 +3,9 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowSquareOut, X, ArrowLeft, ArrowRight, GlobeSimple } from "@phosphor-icons/react";
+import { PORTFOLIO_PROJECTS } from "@/lib/site";
 
-/* ── Project data ─────────────────────────────────────────────── */
-const PROJECTS = [
-  {
-    id: "apex",
-    index: "001",
-    title: "Apex Sports Academy",
-    category: "Sports Academy Platform",
-    description:
-      "A high-performance digital sports platform built for Bangalore's premier volleyball academy. Features automated tournament registrations, online coaching program enrollments, court and venue booking management, and integrated digital player agreements.",
-    link: "https://apex-sports-academy.onrender.com",
-    local: false,
-    screenshots: [
-      "/projects/apex1.png",
-      "/projects/apex2.png",
-      "/projects/apex3.png",
-      "/projects/apex4.png",
-      "/projects/apex5.png",
-      "/projects/apex6.png",
-    ],
-  },
-  {
-    id: "tyedits",
-    index: "002",
-    title: "TYzEN Edits",
-    category: "Video & Graphic Design",
-    description:
-      "A highly dynamic, cinematic portfolio showcase for a professional video editing and graphic design YouTube channel. Built with immersive scroll-driven animations, a custom cursor, and a deeply cinematic dark aesthetic designed to keep visitors engaged.",
-    link: "https://tyzenedits.netlify.app",
-    local: false,
-    screenshots: [
-      "/projects/tyedits1.png",
-      "/projects/tyedits2.png",
-      "/projects/tyedits3.png",
-      "/projects/tyedits4.png",
-      "/projects/tyedits5.png",
-    ],
-  },
-  {
-    id: "phc",
-    index: "003",
-    title: "Padmini Homeo Clinic",
-    category: "Healthcare UI/UX",
-    description:
-      "A clean, accessible healthcare website built for a homeopathic clinic to help patients find information and schedule appointments with ease. Features a calm visual language, clear navigation, and a fully responsive design across all devices.",
-    link: "#",
-    local: true,
-    screenshots: [
-      "/projects/phc1.png",
-      "/projects/phc2.png",
-      "/projects/phc3.png",
-      "/projects/phc4.png",
-      "/projects/phc5.png",
-    ],
-  },
-  {
-    id: "ysc",
-    index: "004",
-    title: "YSC Throwball Club",
-    category: "Full-Stack Webapp",
-    description:
-      "A complete web application for a sports club enabling members to track events, manage memberships, and stay connected with the community. Features a real-time dashboard, mobile-first design, and a clean administrative interface.",
-    link: "https://youngsters-sports-club.netlify.app/",
-    local: false,
-    screenshots: [
-      "/projects/ysc1.png",
-      "/projects/ysc2.png",
-      "/projects/ysc3.png",
-      "/projects/ysc4.png",
-      "/projects/ysc5.png",
-    ],
-  },
-];
-
-type Project = (typeof PROJECTS)[number];
+type Project = (typeof PORTFOLIO_PROJECTS)[number];
 
 /* ── Lightbox ─────────────────────────────────────────────────── */
 function Lightbox({
@@ -92,8 +20,21 @@ function Lightbox({
   const [idx, setIdx] = useState(startIndex);
   const total = project.screenshots.length;
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft") setIdx((i) => (i - 1 + total) % total);
+      if (e.key === "ArrowRight") setIdx((i) => (i + 1) % total);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose, total]);
+
   return (
     <motion.div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${project.title} screenshots`}
       className="fixed inset-0 z-[9998] flex items-center justify-center"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -104,19 +45,28 @@ function Lightbox({
     >
       <button
         onClick={onClose}
-        className="absolute top-5 right-5 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-accent/30 bg-accent/8 text-accent transition hover:bg-accent hover:text-black"
+        aria-label="Close lightbox"
+        className="absolute top-5 right-5 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-accent/30 bg-accent/8 text-accent transition hover:bg-accent hover:text-black cursor-pointer"
       >
         <X size={18} />
       </button>
       <button
-        onClick={(e) => { e.stopPropagation(); setIdx((i) => (i - 1 + total) % total); }}
-        className="absolute left-2 md:left-8 z-10 flex h-9 w-9 md:h-12 md:w-12 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:border-accent/50 hover:text-accent"
+        onClick={(e) => {
+          e.stopPropagation();
+          setIdx((i) => (i - 1 + total) % total);
+        }}
+        aria-label="Previous screenshot"
+        className="absolute left-2 md:left-8 z-10 flex h-9 w-9 md:h-12 md:w-12 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:border-accent/50 hover:text-accent cursor-pointer"
       >
         <ArrowLeft size={18} />
       </button>
       <button
-        onClick={(e) => { e.stopPropagation(); setIdx((i) => (i + 1) % total); }}
-        className="absolute right-2 md:right-8 z-10 flex h-9 w-9 md:h-12 md:w-12 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:border-accent/50 hover:text-accent"
+        onClick={(e) => {
+          e.stopPropagation();
+          setIdx((i) => (i + 1) % total);
+        }}
+        aria-label="Next screenshot"
+        className="absolute right-2 md:right-8 z-10 flex h-9 w-9 md:h-12 md:w-12 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:border-accent/50 hover:text-accent cursor-pointer"
       >
         <ArrowRight size={18} />
       </button>
@@ -126,7 +76,7 @@ function Lightbox({
           <motion.img
             key={idx}
             src={project.screenshots[idx]}
-            alt={`${project.title} screenshot ${idx + 1}`}
+            alt={`${project.title} screenshot ${idx + 1} of ${total}`}
             initial={{ opacity: 0, scale: 0.93 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.93 }}
@@ -144,8 +94,12 @@ function Lightbox({
           {project.screenshots.map((_, i) => (
             <button
               key={i}
-              onClick={(e) => { e.stopPropagation(); setIdx(i); }}
-              className="rounded-full transition-all duration-300"
+              aria-label={`View screenshot ${i + 1}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                setIdx(i);
+              }}
+              className="rounded-full transition-all duration-300 cursor-pointer"
               style={{
                 height: "6px",
                 width: i === idx ? "28px" : "6px",
@@ -198,11 +152,14 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
       </AnimatePresence>
 
       <motion.article
-        initial={{ opacity: 0, y: 60 }}
+        id={project.id}
+        initial={index === 0 ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.75, ease: [0.23, 1, 0.32, 1] }}
-        className="relative py-16 md:py-28 overflow-hidden w-full"
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 0.65, ease: [0.23, 1, 0.32, 1] }}
+        className={`relative scroll-mt-24 overflow-hidden w-full ${
+          index === 0 ? "pt-8 pb-16 md:pt-12 md:pb-24" : "py-16 md:py-24"
+        }`}
       >
         {/* Top divider */}
         <div
@@ -218,12 +175,9 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
           {project.index}
         </div>
 
-        <div className="relative grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
-
-          {/* ─── IMAGE COLUMN ─── */}
+        <div className="relative grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
+          {/* ─── IMAGE COLUMN (Screenshots first in DOM & mobile order) ─── */}
           <div className={`md:col-span-7 ${!isEven ? "md:order-2" : ""}`}>
-
-            {/* Main screenshot — fixed height container, object-contain shows full image */}
             <div
               className="group relative cursor-zoom-in overflow-hidden rounded-2xl"
               onClick={() => setLightboxIdx(activeShot)}
@@ -261,12 +215,13 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
               </div>
 
               {/* Fixed-height image — object-contain so full screenshot is always visible */}
-              <div className="relative flex h-[300px] w-full items-center justify-center sm:h-[360px] md:h-[420px]">
+              <div className="relative flex h-[280px] w-full items-center justify-center sm:h-[360px] md:h-[420px]">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={activeShot}
                     src={project.screenshots[activeShot]}
                     alt={`${project.title} screenshot ${activeShot + 1}`}
+                    loading={index === 0 && activeShot === 0 ? "eager" : "lazy"}
                     initial={{ opacity: 0, scale: 0.97 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.97 }}
@@ -311,7 +266,8 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
                 <button
                   key={i}
                   onClick={() => setActiveShot(i)}
-                  className="relative flex-1 overflow-hidden rounded-lg transition-all duration-200"
+                  aria-label={`Select ${project.title} screenshot ${i + 1}`}
+                  className="relative flex-1 overflow-hidden rounded-lg transition-all duration-200 cursor-pointer"
                   style={{
                     border:
                       i === activeShot
@@ -338,12 +294,12 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
                     }
                   }}
                 >
-                  {/* Fixed-height thumb — object-contain so full thumb is visible */}
                   <div className="flex h-10 sm:h-12 md:h-16 w-full items-center justify-center p-1">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={src}
-                      alt={`thumb ${i + 1}`}
+                      alt={`${project.title} preview thumbnail ${i + 1}`}
+                      loading="lazy"
                       className="h-full w-full object-contain"
                     />
                   </div>
@@ -379,7 +335,7 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
               {project.description}
             </p>
 
-            {/* Status — flat indicator, NOT a button */}
+            {/* Status */}
             <div className="mb-6 flex items-center gap-2.5">
               {project.local ? (
                 <>
@@ -427,15 +383,9 @@ export function ProjectArchive() {
   return (
     <section id="archive" className="relative z-10 px-4 sm:px-6 md:px-12 overflow-hidden w-full">
       <div className="mx-auto max-w-[1400px]">
-        {/* Section header */}
-        <motion.div
-          className="pb-4 pt-16 sm:pt-20"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="mb-5">
+        {/* Section header + Quick project jump bar */}
+        <div className="pb-4 pt-10 sm:pt-12">
+          <div className="mb-4">
             <div
               className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.4em] text-accent max-w-full flex-wrap"
               style={{
@@ -444,22 +394,38 @@ export function ProjectArchive() {
               }}
             >
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
-              Archive {"//"} Classified Builds
+              Shipped Deployments {"//"} Live Screenshots
             </div>
           </div>
 
-          <h2 className="font-sans text-4xl sm:text-6xl md:text-7xl font-black leading-[0.9] tracking-tighter text-foreground">
-            Project <span className="text-accent">Archive.</span>
-          </h2>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400 md:text-base">
-            A curated repository of every deployed interface and web experience —
-            engineered with obsessive precision. Screenshots auto-advance every 2.5 s.
-          </p>
-        </motion.div>
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div>
+              <h2 className="font-sans text-3xl sm:text-5xl md:text-6xl font-black leading-[0.95] tracking-tighter text-foreground">
+                Project <span className="text-accent">Screenshots.</span>
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 md:text-base">
+                Browse live interface captures of every platform and application we have engineered. Click any screenshot to expand.
+              </p>
+            </div>
+
+            {/* Quick project jump links */}
+            <nav aria-label="Jump to project screenshots" className="flex flex-wrap gap-2">
+              {PORTFOLIO_PROJECTS.map((p) => (
+                <a
+                  key={p.id}
+                  href={`#${p.id}`}
+                  className="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-300 transition-all hover:border-accent/50 hover:bg-accent/10 hover:text-accent"
+                >
+                  {p.index} · {p.title}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
 
         {/* Entries */}
         <div>
-          {PROJECTS.map((project, i) => (
+          {PORTFOLIO_PROJECTS.map((project, i) => (
             <ProjectEntry key={project.id} project={project} index={i} />
           ))}
         </div>
