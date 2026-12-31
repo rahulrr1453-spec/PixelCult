@@ -12,7 +12,6 @@ export function Hero() {
   const heroTextRef = useRef<HTMLDivElement | null>(null);
   const bigLeftTextRef = useRef<HTMLDivElement | null>(null);
   const progressFillRef = useRef<HTMLDivElement | null>(null);
-  const powerReadoutRef = useRef<HTMLSpanElement | null>(null);
   const logoRevealRef = useRef<HTMLDivElement | null>(null);
 
   
@@ -64,11 +63,6 @@ export function Hero() {
 
         if (progressFillRef.current) {
           progressFillRef.current.style.transform = `scaleX(${progress})`;
-        }
-
-        if (powerReadoutRef.current) {
-          const pwr = 92.4 + Math.sin(progress * Math.PI * 2) * 4.2;
-          powerReadoutRef.current.textContent = pwr.toFixed(1) + "%";
         }
 
         if (logoRevealRef.current) {
@@ -163,14 +157,14 @@ export function Hero() {
           className="absolute inset-x-0 bottom-0 z-20 flex flex-col items-start gap-4 px-6 pb-20 md:px-12 md:pb-28"
           style={{ transition: "opacity 80ms linear" }}
         >
-          <EyebrowBadge>DEPLOYMENT Q3 // PIXELCULT_OS // ONLINE</EyebrowBadge>
-          <h1 className="max-w-[14ch] font-sans text-[clamp(2.2rem,10vw,5rem)] font-black leading-[0.95] tracking-tighter text-foreground md:text-7xl lg:text-8xl">
-            Engineering
-            <br />
-            <span className="text-accent">Scale & Logic.</span>
+          <EyebrowBadge>Web &amp; App Development · Bengaluru</EyebrowBadge>
+          <h1 className="max-w-[20ch] font-sans text-[clamp(2rem,6vw,4.25rem)] font-black leading-[1.0] tracking-tight text-foreground">
+            Custom{" "}
+            <span className="text-accent">websites, web apps &amp; mobile apps</span>{" "}
+            built in Bengaluru.
           </h1>
-          <p className="max-w-[38ch] font-sans text-[11px] leading-relaxed text-zinc-400 md:text-base">
-            We are a full-spectrum development collective. Architecting high-performance websites and intelligent AI integrations.
+          <p className="max-w-[46ch] font-sans text-xs leading-relaxed text-zinc-400 md:text-base">
+            From marketing websites and full-stack web platforms to native Android apps and AI integrations—built around your exact requirements.
           </p>
           <div className="mt-1 flex flex-wrap items-center gap-3">
             <Link
@@ -204,7 +198,7 @@ export function Hero() {
         >
           <span className="inline-flex items-center gap-2.5 font-mono text-[8px] md:text-[10px] uppercase tracking-[0.3em] text-accent">
             <span aria-hidden className="inline-block h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_rgba(16,185,129,0.85)]" />
-            PROTOCOL &mdash; PIXEL_V1
+            Design &amp; Engineering
           </span>
           <h2 className="font-sans font-black leading-[0.88] tracking-tighter text-foreground text-[clamp(2.2rem,8vw,9rem)]">
             Pixel
@@ -212,7 +206,7 @@ export function Hero() {
             meets <span className="text-accent">Craft.</span>
           </h2>
           <p className="max-w-[32ch] font-mono text-[9px] md:text-[11px] uppercase tracking-[0.22em] text-zinc-400">
-            Interfaces &amp; products, engineered with obsessive precision.
+            Clear interfaces &amp; reliable software, built around your goals.
           </p>
         </div>
 
@@ -221,19 +215,16 @@ export function Hero() {
         <div className="pointer-events-none absolute left-4 top-20 z-10 flex items-center gap-2 md:left-10 md:top-24 lg:left-10">
           <div className="h-px w-4 bg-accent/60 md:w-8" />
           <span className="font-mono text-[8px] md:text-[10px] uppercase tracking-[0.15em] md:tracking-[0.32em] text-zinc-400">
-            Link&mdash;Live
+            PixelCult
           </span>
         </div>
 
         <div className="pointer-events-none absolute right-4 top-20 z-10 flex items-center gap-2 md:right-10 md:top-24 lg:right-10">
           <span className="font-mono text-[8px] md:text-[10px] uppercase tracking-[0.15em] md:tracking-[0.32em] text-zinc-400">
-            Core
+            Bengaluru
           </span>
-          <span
-            ref={powerReadoutRef}
-            className="font-mono text-[8px] md:text-[10px] uppercase tracking-[0.1em] md:tracking-[0.22em] text-accent"
-          >
-            92.4%
+          <span className="font-mono text-[8px] md:text-[10px] uppercase tracking-[0.1em] md:tracking-[0.22em] text-accent">
+            India
           </span>
           <span aria-hidden className="inline-block h-1 w-1 md:h-1.5 md:w-1.5 rounded-full bg-accent shadow-[0_0_10px_rgba(16,185,129,0.85)]" />
         </div>
@@ -268,8 +259,8 @@ export function Hero() {
             />
           </div>
           <div className="mx-6 flex items-center justify-between pb-4 font-mono text-[10px] uppercase tracking-[0.28em] text-zinc-500 md:mx-10">
-            <span>SYNC STATUS &mdash; OK</span>
-            <span>CULT_OS // SYSTEM_ACTIVE</span>
+            <span>Available for Projects</span>
+            <span>PixelCult · Bengaluru</span>
             <span>Scroll &darr;</span>
           </div>
         </div>

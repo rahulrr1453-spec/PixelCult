@@ -1,6 +1,6 @@
 "use client";
 
-import { Volleyball, Heartbeat, ArrowSquareOut, PaintBrush, ArrowRight, Trophy, Images } from "@phosphor-icons/react";
+import { Volleyball, Heartbeat, ArrowSquareOut, PaintBrush, ArrowRight, Trophy, Images, Quotes } from "@phosphor-icons/react";
 import { TiltCard } from "@/components/ui/TiltCard";
 import Link from "next/link";
 import { PORTFOLIO_PROJECTS } from "@/lib/site";
@@ -22,10 +22,10 @@ export function Works({ showViewMore = false }: WorksProps) {
       <div className="mx-auto max-w-[1400px]">
         <div className="mb-12 sm:mb-16">
           <h2 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-black text-foreground text-left sm:text-right tracking-tight">
-            Featured <span className="text-accent">Deployments.</span>
+            Featured <span className="text-accent">Projects.</span>
           </h2>
           <p className="mt-3 sm:mt-4 max-w-2xl text-base sm:text-lg text-muted sm:ml-auto text-left sm:text-right">
-            A selection of the technical solutions and interfaces we have shipped since forming our collective.
+            Websites and booking platforms built for sports academies, clinics, clubs, and creators.
           </p>
         </div>
 
@@ -64,7 +64,7 @@ export function Works({ showViewMore = false }: WorksProps) {
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Visit ${project.title} live deployment`}
+                        aria-label={`Visit ${project.title} live website`}
                         className="text-zinc-400 transition-colors hover:text-accent pointer-events-auto"
                       >
                         <ArrowSquareOut size={20} />
@@ -74,7 +74,17 @@ export function Works({ showViewMore = false }: WorksProps) {
 
                   <h3 className="mb-1 text-lg xl:text-xl font-bold text-foreground break-words">{project.title}</h3>
                   <p className="mb-2.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-brand-accent">{project.category}</p>
-                  <p className="mb-5 flex-grow text-xs sm:text-sm leading-relaxed text-zinc-400">{project.shortDescription}</p>
+                  <p className="mb-4 flex-grow text-xs sm:text-sm leading-relaxed text-zinc-400">{project.shortDescription}</p>
+
+                  {project.review && (
+                    <div className="mb-4 rounded-lg border border-accent/20 bg-accent/5 px-3 py-2 text-[11px] text-zinc-300">
+                      <span className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider text-accent mr-1.5">
+                        <Quotes size={11} weight="fill" />
+                        {project.review.author}:
+                      </span>
+                      <span className="italic">&ldquo;{project.review.quote.slice(0, 72)}...&rdquo;</span>
+                    </div>
+                  )}
 
                   <div className="flex items-center justify-between gap-2 border-t border-white/5 pt-3 pointer-events-auto">
                     <Link
@@ -84,7 +94,7 @@ export function Works({ showViewMore = false }: WorksProps) {
                       Screenshots &rarr;
                     </Link>
                     {project.local ? (
-                      <span className="font-mono text-[10px] italic text-zinc-500">Locally Hosted</span>
+                      <span className="font-mono text-[10px] italic text-zinc-400">Local Preview</span>
                     ) : (
                       <a
                         href={project.link}

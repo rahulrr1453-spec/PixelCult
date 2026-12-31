@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
-      images: [`${SITE_URL}/nextskills.png`],
+      images: projectImages,
     },
     {
       url: `${SITE_URL}/work`,
@@ -29,6 +29,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ...PORTFOLIO_PROJECTS.flatMap((p) => p.screenshots.map((src) => `${SITE_URL}${src}`)),
         `${SITE_URL}/campusIQ.png`,
       ],
+    },
+    {
+      url: `${SITE_URL}/training`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+      images: [`${SITE_URL}/nextskills.png`],
     },
     {
       url: `${SITE_URL}/privacy`,

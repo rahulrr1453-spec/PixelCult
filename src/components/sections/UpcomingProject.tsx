@@ -88,10 +88,10 @@ export function UpcomingProject() {
               }}
             >
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent shadow-[0_0_8px_rgba(16,185,129,0.9)]" />
-              Pipeline {"//"} Upcoming Project
+              Upcoming Product · Not Yet Released
             </div>
-            <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.3em] text-zinc-500">
-              In Active Engineering
+            <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.3em] text-zinc-400">
+              In Development
             </span>
           </motion.div>
 
@@ -169,13 +169,13 @@ export function UpcomingProject() {
             {/* Description & Institutional Scope */}
             <div className="lg:col-span-7 space-y-4">
               <div className="font-mono text-xs uppercase tracking-[0.25em] text-accent">
-                System Briefing {"//"} Educational OS
+                Campus Management Platform · Not Yet Released
               </div>
               <h3 className="font-sans text-2xl font-black text-foreground sm:text-3xl lg:text-4xl">
                 The Operating System for Modern Academic Institutions.
               </h3>
               <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
-                <strong className="text-white">CampusIQ</strong> is engineered to eliminate fragmented administrative software. By consolidating student registries, faculty administration, daily attendance, automated AI-generated assessments, precision evaluations, and dynamic student rankings into one intelligent platform, institutions operate with real-time clarity across both web and mobile environments.
+                <strong className="text-white">CampusIQ</strong> is currently in development and not yet released. It is being built to consolidate student registries, faculty administration, daily attendance, assessments, and student rankings into one web and mobile platform.
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
@@ -183,11 +183,11 @@ export function UpcomingProject() {
                   href="#contact"
                   className="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] w-full sm:w-auto"
                 >
-                  Inquire Early Access
+                  Request Early Access
                   <ArrowRight size={16} weight="bold" className="transition-transform group-hover:translate-x-1" />
                 </a>
-                <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-zinc-500 text-center sm:text-left">
-                  ★ Webapp & Mobile App Currently In Development
+                <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-zinc-400 text-center sm:text-left">
+                  Web &amp; Mobile App — In Development (Not Yet Released)
                 </span>
               </div>
             </div>

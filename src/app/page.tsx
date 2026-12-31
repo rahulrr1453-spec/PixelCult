@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/ui/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { Works } from "@/components/sections/Works";
+import { ClientReviews } from "@/components/sections/ClientReviews";
 import { Engineering } from "@/components/sections/Engineering";
 import { UpcomingProject } from "@/components/sections/UpcomingProject";
 import { Training } from "@/components/sections/Training";
@@ -21,7 +22,7 @@ const homeSchema = {
   "@type": "WebPage",
   "@id": `${SITE_URL}/#webpage`,
   url: SITE_URL,
-  name: "PixelCult — Custom Websites, Web Apps, Android, AI & Tech Training",
+  name: BUSINESS_PROFILE.headline,
   description: BUSINESS_PROFILE.description,
   isPartOf: { "@id": `${SITE_URL}/#website` },
   about: { "@id": `${SITE_URL}/#organization` },
@@ -38,6 +39,10 @@ export default function Home() {
 
         <div className="relative bg-transparent overflow-hidden w-full">
           <Works showViewMore={true} />
+        </div>
+
+        <div className="relative bg-transparent overflow-hidden w-full">
+          <ClientReviews />
         </div>
 
         <div className="relative bg-transparent overflow-hidden w-full">

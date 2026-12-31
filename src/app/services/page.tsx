@@ -4,18 +4,18 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { BUSINESS_PROFILE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Our Services — Web, Mobile, AI & NextSkills Training",
+  title: "Technical Services — Websites, App Dev, AI & Maintenance",
   description:
-    "Explore PixelCult's services: Custom website & full-stack web app development, immersive 3D WebGL interfaces, native Android apps, AI integrations, NextSkills technical courses, and final-year college project internships.",
+    "PixelCult Technical Services: custom websites, booking portals, full-stack web apps, 3D web experiences, native Android apps, AI integrations, and web maintenance & Linux hosting.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
-    title: "Our Services | PixelCult",
+    title: "Technical Services | PixelCult",
     description:
-      "Web & full-stack apps, 3D WebGL sites, native Android development, AI integrations, NextSkills training courses, and college project mentorship.",
+      "Custom websites, full-stack web apps, native Android development, AI integrations, and ongoing web maintenance for businesses and startups.",
     url: `${SITE_URL}/services`,
-    images: [{ url: "/nextskills.png", alt: "NextSkills powered by PixelCult" }],
+    images: [{ url: "/projects/apex1.png", alt: "PixelCult Technical Services" }],
   },
 };
 
@@ -31,12 +31,12 @@ const servicesSchema = {
     },
     {
       "@type": "Service",
-      serviceType: "Software Development, AI Integration & Technical Training",
+      serviceType: "Website, Booking App, Android & AI Software Development",
       provider: { "@id": `${SITE_URL}/#organization` },
       areaServed: ["Bengaluru", "India", "Worldwide"],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "PixelCult Services & NextSkills Programs",
+        name: "PixelCult Client Services",
         itemListElement: BUSINESS_PROFILE.servicesSummary.map((serviceName) => ({
           "@type": "Offer",
           itemOffered: {

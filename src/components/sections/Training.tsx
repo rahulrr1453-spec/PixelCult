@@ -110,10 +110,10 @@ export function Training() {
               }}
             >
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-purple-400 shadow-[0_0_8px_rgba(168,85,247,0.9)]" />
-              NextSkills {"//"} Powered by PixelCult
+              NextSkills · Powered by PixelCult
             </div>
-            <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.3em] text-zinc-500">
-              Active Cohort Training
+            <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.3em] text-zinc-400">
+              Courses &amp; Mentorship
             </span>
           </motion.div>
 
@@ -130,7 +130,7 @@ export function Training() {
             <div className="flex flex-wrap items-center gap-2 self-start md:self-end shrink-0">
               <span className="inline-flex items-center gap-1.5 rounded-lg border border-purple-500/20 bg-purple-500/5 px-2.5 sm:px-3 py-1.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-purple-300">
                 <Certificate size={14} className="text-purple-400" />
-                Verified Digital Certs
+                Completion Certificates
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-lg border border-accent/20 bg-accent/5 px-2.5 sm:px-3 py-1.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-zinc-300">
                 <Student size={14} className="text-accent" />
@@ -179,11 +179,11 @@ export function Training() {
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-500/40 bg-purple-500/10 px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-purple-300">
                   <Sparkle size={12} weight="fill" />
-                  Dual-Accredited Certs
+                  Course &amp; Internship Certs
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-accent">
                   <ShieldCheck size={12} />
-                  Production Labs
+                  Practical Labs
                 </span>
               </div>
             </div>
@@ -191,18 +191,18 @@ export function Training() {
             {/* Description & Academy Scope */}
             <div className="lg:col-span-7 space-y-4">
               <div className="font-mono text-xs uppercase tracking-[0.25em] text-purple-400">
-                Academy Briefing {"//"} Educational Ecosystem
+                Practical Training &amp; Mentorship
               </div>
               <h3 className="font-sans text-2xl font-black text-foreground sm:text-3xl lg:text-4xl">
                 Engineering-First Curriculum Built for Production.
               </h3>
               <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
-                <strong className="text-white">NextSkills</strong> is the specialized training and technical research accelerator powered by PixelCult. We dismantle passive lecture learning in favor of production-grade development, real-time security operations (SIEM/SOC), and 1-on-1 Final Year College Project Mentorship. Every course is engineered to yield verifiable credentials and live portfolio repositories.
+                <strong className="text-white">NextSkills</strong> is the training and mentorship arm powered by PixelCult. We focus on hands-on software development, security operations (SIEM/SOC), and 1-on-1 Final Year College Project Mentorship—giving learners real code repositories and completion certificates.
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <Link
-                  href="/services#training-certification"
+                  href="/training#training-certification"
                   className="group inline-flex items-center justify-center gap-2 rounded-xl bg-purple-500 hover:bg-purple-400 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] w-full sm:w-auto"
                 >
                   Explore Course Tracks
@@ -248,7 +248,7 @@ export function Training() {
 
         <div className="mt-12 flex justify-center">
           <Link
-            href="/services#training-certification"
+            href="/training#training-certification"
             className="group inline-flex items-center gap-2 rounded-xl border border-purple-500/30 bg-purple-500/10 px-8 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-purple-300 backdrop-blur-md transition-all duration-300 hover:bg-purple-500 hover:text-black hover:shadow-[0_0_25px_rgba(168,85,247,0.3)]"
           >
             View More Courses
@@ -343,7 +343,7 @@ export function Training() {
                 <ArrowRight size={16} weight="bold" className="transition-transform group-hover:translate-x-1" />
               </a>
               <Link
-                href="/services#college-internships"
+                href="/training#college-internships"
                 className="group inline-flex w-full sm:w-fit items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-8 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-300 transition-all duration-300 hover:bg-white/10 hover:text-white"
               >
                 View Internship Details

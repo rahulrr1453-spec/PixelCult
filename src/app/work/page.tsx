@@ -4,16 +4,16 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { PORTFOLIO_PROJECTS, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Our Work & Project Screenshots",
+  title: "Our Work, Screenshots & Client Reviews",
   description:
-    "Explore PixelCult's shipped websites, full-stack web apps, and project screenshots—including Apex Sports Academy, TYzEN Edits, Padmini Homeo Clinic, YSC Throwball Club, and upcoming CampusIQ.",
+    "Explore PixelCult's websites, screenshots, case studies, and client reviews—including Apex Sports Academy, TYzEN Edits, Padmini Homeo Clinic, YSC Throwball Club, and upcoming CampusIQ.",
   alternates: {
     canonical: "/work",
   },
   openGraph: {
-    title: "Our Work & Project Screenshots | PixelCult",
+    title: "Our Work, Screenshots & Client Reviews | PixelCult",
     description:
-      "Browse screenshots and live deployments of PixelCult's custom websites, full-stack applications, and upcoming CampusIQ platform.",
+      "Browse screenshots, case studies, and client reviews of PixelCult's live websites and web applications.",
     url: `${SITE_URL}/work`,
     images: PORTFOLIO_PROJECTS.map((p) => ({
       url: p.screenshots[0],
@@ -29,9 +29,9 @@ const workSchema = {
       "@type": "CollectionPage",
       "@id": `${SITE_URL}/work#webpage`,
       url: `${SITE_URL}/work`,
-      name: "Our Work & Project Screenshots — PixelCult",
+      name: "Our Work, Screenshots & Client Reviews — PixelCult",
       description:
-        "Portfolio showcase of shipped websites, full-stack web applications, and upcoming engineering projects by PixelCult.",
+        "Portfolio showcase of shipped websites, case studies, and client reviews by PixelCult.",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       mainEntity: { "@id": `${SITE_URL}/work#projects` },
     },
@@ -49,6 +49,18 @@ const workSchema = {
           image: `${SITE_URL}${project.screenshots[0]}`,
           ...(project.local ? {} : { url: project.link }),
           creator: { "@id": `${SITE_URL}/#organization` },
+          ...(project.review
+            ? {
+                review: {
+                  "@type": "Review",
+                  reviewBody: project.review.quote,
+                  author: {
+                    "@type": "Person",
+                    name: project.review.author,
+                  },
+                },
+              }
+            : {}),
         },
       })),
     },

@@ -14,7 +14,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "PixelCult — Custom Websites, Web Apps, Android, AI & Tech Training",
+    default: "PixelCult — Custom Websites, Web Apps & Mobile Apps in Bengaluru",
     template: "%s | PixelCult",
   },
   description: BUSINESS_PROFILE.description,
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_URL,
     siteName: "PixelCult",
-    title: "PixelCult — Engineering Scale & Logic",
+    title: "PixelCult — Custom websites, web apps, and mobile apps built in Bengaluru",
     description: BUSINESS_PROFILE.description,
     images: [
       {
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@PixelCult_in",
     creator: "@PixelCult_in",
-    title: "PixelCult — Engineering Scale & Logic",
+    title: "PixelCult — Custom websites, web apps, and mobile apps built in Bengaluru",
     description: BUSINESS_PROFILE.description,
     images: ["/projects/apex1.png"],
   },

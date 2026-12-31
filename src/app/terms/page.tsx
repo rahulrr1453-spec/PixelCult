@@ -51,7 +51,7 @@ export default function TermsOfServicePage() {
           <section className="space-y-2">
             <h2 className="text-lg font-bold text-foreground">3. Training &amp; Certifications</h2>
             <p>
-              NextSkills course certificates and internship credentials are issued upon verified completion of required lab modules, practical assessments, and mentorship milestones.
+              NextSkills course certificates and internship credentials are issued upon completion of required lab modules, practical assessments, and mentorship milestones.
             </p>
           </section>
 

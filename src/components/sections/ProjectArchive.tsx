@@ -2,10 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowSquareOut, X, ArrowLeft, ArrowRight, GlobeSimple } from "@phosphor-icons/react";
-import { PORTFOLIO_PROJECTS } from "@/lib/site";
-
-type Project = (typeof PORTFOLIO_PROJECTS)[number];
+import { ArrowSquareOut, X, ArrowLeft, ArrowRight, GlobeSimple, Quotes } from "@phosphor-icons/react";
+import { PORTFOLIO_PROJECTS, type PortfolioProject } from "@/lib/site";
 
 /* ── Lightbox ─────────────────────────────────────────────────── */
 function Lightbox({
@@ -13,7 +11,7 @@ function Lightbox({
   startIndex,
   onClose,
 }: {
-  project: Project;
+  project: PortfolioProject;
   startIndex: number;
   onClose: () => void;
 }) {
@@ -124,7 +122,7 @@ function Lightbox({
 }
 
 /* ── Project Entry ────────────────────────────────────────────── */
-function ProjectEntry({ project, index }: { project: Project; index: number }) {
+function ProjectEntry({ project, index }: { project: PortfolioProject; index: number }) {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [activeShot, setActiveShot] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -200,17 +198,28 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
                 transition: "box-shadow 0.4s ease, border-color 0.4s ease",
               }}
             >
-              {/* HUD: Feed Secure */}
-              <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 rounded-full border border-accent/40 bg-black/70 px-2.5 py-1 backdrop-blur-md">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent shadow-[0_0_8px_rgba(16,185,129,0.9)]" />
-                <span className="font-mono text-[8px] uppercase tracking-[0.38em] text-accent">
-                  Feed Secure
+              {/* Live / Local Preview & Screenshot Counter Badges */}
+              <div
+                className={`absolute top-3 left-3 z-10 flex items-center gap-1.5 rounded-full border bg-black/70 px-2.5 py-1 backdrop-blur-md ${
+                  project.local ? "border-white/15" : "border-accent/40"
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    project.local ? "bg-zinc-400" : "bg-accent"
+                  }`}
+                />
+                <span
+                  className={`font-mono text-[9px] uppercase tracking-[0.2em] ${
+                    project.local ? "text-zinc-300" : "text-accent"
+                  }`}
+                >
+                  {project.local ? "Local Preview" : "Live Site"}
                 </span>
               </div>
-              {/* HUD: SYS ID */}
               <div className="absolute top-3 right-3 z-10 rounded-full border border-white/10 bg-black/70 px-2.5 py-1 backdrop-blur-md">
-                <span className="font-mono text-[8px] uppercase tracking-[0.3em] text-zinc-400">
-                  SYS // {project.id.toUpperCase()}
+                <span className="font-mono text-[9px] tabular-nums uppercase tracking-[0.15em] text-zinc-300">
+                  {String(activeShot + 1).padStart(2, "0")} / {String(project.screenshots.length).padStart(2, "0")}
                 </span>
               </div>
 
@@ -243,19 +252,15 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
                 />
               </div>
 
-              {/* Hover: expand hint + counter */}
+              {/* Hover: expand hint */}
               <div
                 className="absolute inset-x-0 bottom-[2px] flex items-center justify-between px-4 py-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                 style={{
                   background: "linear-gradient(to top, rgba(2,6,23,0.92) 0%, transparent 100%)",
                 }}
               >
-                <span className="font-mono text-[9px] uppercase tracking-[0.32em] text-accent">
+                <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-accent">
                   Click to expand
-                </span>
-                <span className="font-mono text-[9px] tabular-nums text-zinc-500">
-                  {String(activeShot + 1).padStart(2, "0")} /{" "}
-                  {String(project.screenshots.length).padStart(2, "0")}
                 </span>
               </div>
             </div>
@@ -311,59 +316,77 @@ function ProjectEntry({ project, index }: { project: Project; index: number }) {
             </div>
           </div>
 
-          {/* ─── INFO COLUMN ─── */}
+          {/* ─── INFO & CASE STUDY COLUMN ─── */}
           <div
             className={`flex flex-col justify-center md:col-span-5 ${
               !isEven ? "md:order-1 md:pr-8" : "md:pl-8"
             }`}
           >
             {/* Eyebrow */}
-            <div className="mb-4 sm:mb-5 flex items-center gap-2.5 sm:gap-3 flex-wrap">
+            <div className="mb-3 flex items-center gap-2.5 sm:gap-3 flex-wrap">
               <div className="h-px w-6 sm:w-8 bg-accent/50 shrink-0" />
-              <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.45em] text-accent break-words">
-                {project.category} {"//"} {project.index}
+              <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-accent break-words">
+                {project.category} · {project.index}
               </span>
             </div>
 
             {/* Title */}
-            <h3 className="mb-4 sm:mb-5 font-sans text-3xl sm:text-5xl lg:text-6xl font-black leading-[0.9] tracking-tighter text-foreground break-words">
+            <h3 className="mb-4 font-sans text-3xl sm:text-4xl lg:text-5xl font-black leading-[0.95] tracking-tighter text-foreground break-words">
               {project.title}
             </h3>
 
-            {/* Description */}
-            <p className="mb-6 sm:mb-8 text-sm leading-relaxed text-zinc-400 md:text-[15px]">
-              {project.description}
-            </p>
-
-            {/* Status */}
-            <div className="mb-6 flex items-center gap-2.5">
-              {project.local ? (
-                <>
-                  <span className="h-1.5 w-1.5 rounded-full bg-zinc-600 shrink-0" />
-                  <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.42em] text-zinc-500">
-                    Status — Locally Hosted
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent shadow-[0_0_6px_rgba(16,185,129,0.8)] shrink-0" />
-                  <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.42em] text-accent">
-                    Status — Live
-                  </span>
-                </>
-              )}
+            {/* Case Study Breakdown: Problem / What We Built / Outcome */}
+            <div className="mb-6 space-y-3 rounded-xl border border-white/10 bg-slate-950/50 p-4 text-xs sm:text-sm">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                  Client Need:{" "}
+                </span>
+                <span className="text-zinc-300">{project.problem}</span>
+              </div>
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-accent">
+                  What We Built:{" "}
+                </span>
+                <span className="text-zinc-300">{project.solution}</span>
+              </div>
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+                  Result:{" "}
+                </span>
+                <span className="text-zinc-300">{project.outcome}</span>
+              </div>
             </div>
 
-            {/* CTA */}
-            {!project.local && (
+            {/* Client Review Quote (when provided) */}
+            {project.review && (
+              <blockquote className="mb-6 rounded-xl border border-accent/25 bg-accent/5 p-4">
+                <div className="mb-2 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-accent">
+                  <Quotes size={14} weight="fill" />
+                  Client Review
+                </div>
+                <p className="text-xs sm:text-sm italic leading-relaxed text-zinc-200">
+                  &ldquo;{project.review.quote}&rdquo;
+                </p>
+                <footer className="mt-2 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                  — {project.review.author}, {project.review.role}
+                </footer>
+              </blockquote>
+            )}
+
+            {/* CTA or Local Status */}
+            {project.local ? (
+              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-zinc-400">
+                Locally Hosted · Private Build
+              </div>
+            ) : (
               <a
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex w-fit items-center gap-2.5 rounded-full border border-accent/30 bg-accent/8 px-4 sm:px-5 py-2 sm:py-2.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.35em] text-accent transition-all duration-200 hover:border-accent hover:bg-accent hover:text-black"
+                className="group inline-flex w-fit items-center gap-2.5 rounded-full border border-accent/30 bg-accent/8 px-4 sm:px-5 py-2 sm:py-2.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.3em] text-accent transition-all duration-200 hover:border-accent hover:bg-accent hover:text-black"
               >
                 <GlobeSimple size={13} weight="bold" />
-                View Deployment
+                Visit Live Site
                 <ArrowSquareOut
                   size={13}
                   weight="bold"
@@ -384,17 +407,17 @@ export function ProjectArchive() {
     <section id="archive" className="relative z-10 px-4 sm:px-6 md:px-12 overflow-hidden w-full">
       <div className="mx-auto max-w-[1400px]">
         {/* Section header + Quick project jump bar */}
-        <div className="pb-4 pt-10 sm:pt-12">
+        <div className="pb-4 pt-8 sm:pt-10">
           <div className="mb-4">
             <div
-              className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.4em] text-accent max-w-full flex-wrap"
+              className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.35em] text-accent max-w-full flex-wrap"
               style={{
                 border: "1px solid rgba(16,185,129,0.3)",
                 background: "rgba(16,185,129,0.06)",
               }}
             >
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
-              Shipped Deployments {"//"} Live Screenshots
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              Client Work · Live Screenshots
             </div>
           </div>
 
@@ -404,7 +427,7 @@ export function ProjectArchive() {
                 Project <span className="text-accent">Screenshots.</span>
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 md:text-base">
-                Browse live interface captures of every platform and application we have engineered. Click any screenshot to expand.
+                Browse live screenshots, project case studies, and client reviews for our shipped websites. Click any image to expand.
               </p>
             </div>
 

@@ -5,16 +5,14 @@ import { Navbar } from "@/components/ui/Navbar";
 import { ProjectArchive } from "@/components/sections/ProjectArchive";
 import { Engineering } from "@/components/sections/Engineering";
 import { UpcomingProject } from "@/components/sections/UpcomingProject";
-import { Training } from "@/components/sections/Training";
 import { Footer } from "@/components/sections/Footer";
 import { motion } from "framer-motion";
 import { ArrowRight } from "@phosphor-icons/react";
 
 const WORK_SECTIONS = [
-  { id: "archive", label: "01. Screenshots" },
+  { id: "archive", label: "01. Screenshots & Reviews" },
   { id: "engineering", label: "02. What We Do" },
   { id: "campusiq", label: "03. Upcoming: CampusIQ" },
-  { id: "nextskills", label: "04. NextSkills Training" },
 ];
 
 export function WorkClient() {
@@ -22,7 +20,6 @@ export function WorkClient() {
     <>
       <Navbar />
 
-      {/* Subtle dark layer — keeps particles visible but readable over them */}
       <div
         className="pointer-events-none fixed inset-0 z-[2]"
         style={{
@@ -34,7 +31,6 @@ export function WorkClient() {
       <main className="relative z-10 w-full">
         {/* ── Compact Page Hero so Screenshots appear immediately on top ── */}
         <section className="relative flex flex-col items-start justify-end px-4 sm:px-6 md:px-12 pb-10 pt-24 sm:pt-28 md:pb-12 md:pt-32 overflow-hidden">
-          {/* Scanline grid texture */}
           <div
             className="pointer-events-none absolute inset-0"
             style={{
@@ -44,14 +40,12 @@ export function WorkClient() {
             }}
           />
 
-          {/* Ambient glow */}
           <div
             className="pointer-events-none absolute left-0 top-1/3 h-[260px] w-[260px] sm:h-[400px] sm:w-[400px] -translate-y-1/2 rounded-full blur-[100px]"
             style={{ background: "rgba(16,185,129,0.06)" }}
           />
 
           <div className="relative z-10 mx-auto w-full max-w-[1400px]">
-            {/* Breadcrumb */}
             <nav aria-label="Breadcrumb" className="mb-4 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400">
               <Link href="/" className="hover:text-accent transition-colors">
                 Home
@@ -60,7 +54,6 @@ export function WorkClient() {
               <span className="text-accent">Our Work</span>
             </nav>
 
-            {/* Eyebrow badge */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -68,11 +61,11 @@ export function WorkClient() {
               className="mb-4 flex items-center gap-3"
             >
               <div
-                className="flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.4em] text-accent max-w-full flex-wrap"
+                className="flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.35em] text-accent max-w-full flex-wrap"
                 style={{ border: "1px solid rgba(16,185,129,0.3)", background: "rgba(16,185,129,0.06)" }}
               >
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent shadow-[0_0_8px_rgba(16,185,129,0.9)]" />
-                PixelCult OS — Shipped Portfolio &amp; Screenshots
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                Shipped Portfolio &amp; Client Reviews
               </div>
             </motion.div>
 
@@ -98,11 +91,10 @@ export function WorkClient() {
                   transition={{ duration: 0.5, delay: 0.1 }}
                   className="mt-3 max-w-[56ch] text-sm leading-relaxed text-zinc-400 md:text-base"
                 >
-                  Inspect real screenshots of what we have built and deployed first—followed below by what we do, our upcoming CampusIQ platform, and NextSkills training.
+                  See screenshots, case studies, and client feedback for our live websites first—followed below by our capabilities and upcoming CampusIQ platform.
                 </motion.p>
               </div>
 
-              {/* Quick in-page navigation pills */}
               <div className="flex flex-wrap items-center gap-2">
                 {WORK_SECTIONS.map((sec) => (
                   <a
@@ -124,7 +116,6 @@ export function WorkClient() {
             </div>
           </div>
 
-          {/* Bottom scan line */}
           <motion.div
             className="absolute inset-x-0 bottom-0 h-px"
             style={{
@@ -137,7 +128,7 @@ export function WorkClient() {
           />
         </section>
 
-        {/* 1. FIRST ON TOP: Project Screenshots & Live Deployments */}
+        {/* 1. FIRST ON TOP: Project Screenshots, Case Studies & Client Reviews */}
         <div className="relative overflow-hidden w-full">
           <div
             className="pointer-events-none absolute inset-0"
@@ -159,7 +150,7 @@ export function WorkClient() {
           </div>
         </div>
 
-        {/* 3. BELOW SCREENSHOTS: Upcoming Flagship Project (CampusIQ) */}
+        {/* 3. BELOW SCREENSHOTS: Upcoming Flagship Project (CampusIQ — Not Yet Released) */}
         <div className="relative overflow-hidden w-full">
           <div
             className="pointer-events-none absolute inset-0"
@@ -167,17 +158,6 @@ export function WorkClient() {
           />
           <div className="relative z-10">
             <UpcomingProject />
-          </div>
-        </div>
-
-        {/* 4. BELOW SCREENSHOTS: NextSkills Academy & Training */}
-        <div className="relative overflow-hidden w-full">
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{ background: "rgba(2,6,23,0.2)" }}
-          />
-          <div className="relative z-10">
-            <Training />
           </div>
         </div>
       </main>

@@ -1,16 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight } from "@phosphor-icons/react";
+import { ArrowUpRight, CaretDown, Desktop, GraduationCap } from "@phosphor-icons/react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const isServicesActive = pathname === "/services" || pathname === "/training";
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const sectionHref = (section: string) =>
     isHome ? `#${section}` : `/#${section}`;
@@ -32,6 +35,24 @@ export function Navbar() {
       document.body.style.overflow = "unset";
     };
   }, [isOpen]);
+
+  // Close desktop dropdown when clicking outside or pressing Escape
+  useEffect(() => {
+    const onClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setServicesOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setServicesOpen(false);
+    };
+    document.addEventListener("mousedown", onClickOutside);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onClickOutside);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
 
   const handleLogoClick = (e: React.MouseEvent) => {
     if (isHome) {
@@ -93,14 +114,89 @@ export function Navbar() {
               >
                 Our Work
               </Link>
-              <Link
-                href="/services"
-                className={`font-sans text-[11px] font-black uppercase tracking-[0.2em] transition-all hover:text-accent hover:tracking-[0.25em] ${
-                  pathname === "/services" ? "text-accent" : "text-zinc-300"
-                }`}
+
+              {/* Services Dropdown: Technical Services & Educational Services */}
+              <div
+                ref={dropdownRef}
+                className="relative"
+                onMouseEnter={() => setServicesOpen(true)}
+                onMouseLeave={() => setServicesOpen(false)}
               >
-                Our Services
-              </Link>
+                <button
+                  type="button"
+                  onClick={() => setServicesOpen((prev) => !prev)}
+                  aria-expanded={servicesOpen}
+                  aria-haspopup="true"
+                  className={`inline-flex items-center gap-1.5 font-sans text-[11px] font-black uppercase tracking-[0.2em] transition-all hover:text-accent cursor-pointer py-1 ${
+                    isServicesActive ? "text-accent" : "text-zinc-300"
+                  }`}
+                >
+                  Services
+                  <CaretDown
+                    size={12}
+                    weight="bold"
+                    className={`transition-transform duration-200 ${servicesOpen ? "rotate-180 text-accent" : ""}`}
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {servicesOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      transition={{ duration: 0.16 }}
+                      className="absolute right-0 top-full pt-2 w-72 z-[320]"
+                    >
+                      <div className="rounded-2xl border border-white/10 bg-[#050b1d]/95 p-2 shadow-2xl backdrop-blur-2xl">
+                        <Link
+                          href="/services"
+                          onClick={() => setServicesOpen(false)}
+                          className={`flex items-start gap-3 rounded-xl p-3 transition-colors ${
+                            pathname === "/services"
+                              ? "bg-accent/15 text-accent"
+                              : "hover:bg-white/5 text-foreground"
+                          }`}
+                        >
+                          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10 text-accent">
+                            <Desktop size={18} weight="duotone" />
+                          </div>
+                          <div>
+                            <div className="font-sans text-xs font-bold uppercase tracking-wider">
+                              Technical Services
+                            </div>
+                            <p className="mt-0.5 text-[11px] leading-snug text-zinc-400">
+                              Websites, app dev, AI &amp; web maintenance
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/training"
+                          onClick={() => setServicesOpen(false)}
+                          className={`mt-1 flex items-start gap-3 rounded-xl p-3 transition-colors ${
+                            pathname === "/training"
+                              ? "bg-purple-500/15 text-purple-300"
+                              : "hover:bg-white/5 text-foreground"
+                          }`}
+                        >
+                          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-purple-500/25 bg-purple-500/10 text-purple-400">
+                            <GraduationCap size={18} weight="duotone" />
+                          </div>
+                          <div>
+                            <div className="font-sans text-xs font-bold uppercase tracking-wider">
+                              Educational Services
+                            </div>
+                            <p className="mt-0.5 text-[11px] leading-snug text-zinc-400">
+                              Training courses, labs &amp; college internships
+                            </p>
+                          </div>
+                        </Link>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </nav>
 
             <a
@@ -227,19 +323,43 @@ export function Navbar() {
                 </Link>
               </motion.div>
 
+              {/* Services grouped sub-options on Mobile */}
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.16 }}
+                className="mt-2 flex flex-col items-center gap-3 w-full max-w-xs"
               >
+                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400">
+                  Services
+                </span>
                 <Link
                   href="/services"
                   onClick={() => setIsOpen(false)}
-                  className={`font-sans text-3xl font-black uppercase tracking-tighter ${
-                    pathname === "/services" ? "text-accent" : "text-foreground"
-                  } active:text-accent`}
+                  className={`w-full rounded-xl border px-4 py-3 text-center font-sans text-sm font-bold uppercase tracking-wider transition-colors ${
+                    pathname === "/services"
+                      ? "border-accent bg-accent/15 text-accent"
+                      : "border-white/10 bg-white/5 text-foreground hover:border-accent/40"
+                  }`}
                 >
-                  Our Services<span className="text-accent">.</span>
+                  Technical Services
+                  <span className="mt-0.5 block font-mono text-[10px] font-normal normal-case text-zinc-400">
+                    Websites, App Dev &amp; Maintenance
+                  </span>
+                </Link>
+                <Link
+                  href="/training"
+                  onClick={() => setIsOpen(false)}
+                  className={`w-full rounded-xl border px-4 py-3 text-center font-sans text-sm font-bold uppercase tracking-wider transition-colors ${
+                    pathname === "/training"
+                      ? "border-purple-400 bg-purple-500/15 text-purple-300"
+                      : "border-white/10 bg-white/5 text-foreground hover:border-purple-400/40"
+                  }`}
+                >
+                  Educational Services
+                  <span className="mt-0.5 block font-mono text-[10px] font-normal normal-case text-zinc-400">
+                    Training Courses &amp; Internships
+                  </span>
                 </Link>
               </motion.div>
 
@@ -259,8 +379,8 @@ export function Navbar() {
             <div className="p-8 sm:p-12 border-t border-white/5 flex justify-between items-center">
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">PixelCult &copy; 2026</p>
               <div className="flex gap-3 items-center">
-                <div className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">Systems Nominal</span>
+                <div className="h-1.5 w-1.5 rounded-full bg-accent" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">Bengaluru, India</span>
               </div>
             </div>
           </motion.div>

@@ -215,11 +215,11 @@ export function Footer() {
               {isSubmitting ? (
                 <>
                   <CircleNotch className="animate-spin text-background" size={16} weight="bold" />
-                  Transmitting...
+                  Sending...
                 </>
               ) : (
                 <>
-                  Transmit Message
+                  Send message
                   <ArrowUpRight
                     size={16}
                     weight="bold"
@@ -228,6 +228,9 @@ export function Footer() {
                 </>
               )}
             </button>
+            <p className="text-center font-mono text-[10px] tracking-wide text-zinc-400">
+              We reply within one working day.
+            </p>
           </form>
 
           {/* Success / Error Messages */}
@@ -237,15 +240,13 @@ export function Footer() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="mt-6 p-4 rounded-xl border border-accent/20 bg-accent/5 flex items-start gap-3 text-xs md:text-sm text-accent animate-pulse"
+                className="mt-6 p-4 rounded-xl border border-accent/20 bg-accent/5 flex items-start gap-3 text-xs md:text-sm text-accent"
               >
                 <CheckCircle size={20} className="shrink-0 mt-0.5" />
                 <div>
-                  <span className="block font-mono font-bold uppercase tracking-wider">
-                    [ SYSTEM MESSAGE: TRANSMISSION SUCCESSFUL ]
-                  </span>
+                  <span className="block font-bold">Message received — we reply within one working day.</span>
                   <p className="mt-1 text-zinc-300">
-                    Thank you! Your message has been sent to {BUSINESS_PROFILE.email}. We will get back to you shortly.
+                    Thank you for reaching out. Your enquiry has been sent to our team at {BUSINESS_PROFILE.email}.
                   </p>
                 </div>
               </motion.div>
@@ -261,18 +262,16 @@ export function Footer() {
                 <div className="flex items-start gap-3">
                   <Warning size={20} className="shrink-0 mt-0.5" />
                   <div>
-                    <span className="block font-mono font-bold uppercase tracking-wider">
-                      [ SYSTEM WARNING: TRANSMISSION FAILED ]
-                    </span>
+                    <span className="block font-bold">Could not send automatically</span>
                     <p className="mt-1 text-zinc-300">
-                      {errorMessage || "An error occurred while sending."} You can also email us directly at{" "}
+                      {errorMessage || "An error occurred while sending."} You can email us directly at{" "}
                       <a
                         href={`mailto:${BUSINESS_PROFILE.email}`}
                         className="text-accent underline font-semibold"
                       >
                         {BUSINESS_PROFILE.email}
-                      </a>
-                      .
+                      </a>{" "}
+                      or message us on WhatsApp.
                     </p>
                   </div>
                 </div>
@@ -281,7 +280,7 @@ export function Footer() {
                   href={`mailto:${BUSINESS_PROFILE.email}?subject=${encodeURIComponent(`[PixelCult Lead] ${name || "Inquiry"}`)}&body=${encodeURIComponent(`Name: ${name}\nOrganization: ${orgName || "Not Specified"}\nEmail: ${email}\n\nMessage:\n${message}`)}`}
                   className="shrink-0 inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-black transition-all hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] w-full sm:w-auto justify-center"
                 >
-                  Dispatch via Mail App
+                  Open Mail App
                   <ArrowUpRight size={14} weight="bold" />
                 </a>
               </motion.div>
@@ -320,7 +319,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/services" className="hover:text-accent transition-colors">
-                  Our Services
+                  Technical Services
                 </Link>
               </li>
               <li>
@@ -329,8 +328,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/services#training-certification" className="hover:text-accent transition-colors">
-                  NextSkills Academy
+                <Link href="/training" className="hover:text-accent transition-colors">
+                  Educational Services (NextSkills)
                 </Link>
               </li>
             </ul>
@@ -344,12 +343,12 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs text-zinc-400">
               <li>
                 <Link href="/services#engineering-capabilities" className="hover:text-accent transition-colors">
-                  Web &amp; Full-Stack Apps
+                  Web &amp; Booking Apps
                 </Link>
               </li>
               <li>
                 <Link href="/services#engineering-capabilities" className="hover:text-accent transition-colors">
-                  Immersive 3D WebGL Sites
+                  3D Interactive Websites
                 </Link>
               </li>
               <li>
@@ -363,7 +362,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/services#college-internships" className="hover:text-accent transition-colors">
+                <Link href="/training#college-internships" className="hover:text-accent transition-colors">
                   College Projects &amp; Internships
                 </Link>
               </li>
